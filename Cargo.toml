@@ -1,0 +1,15 @@
+[package]
+name = "semisafe"
+version = "0.1.0"
+edition = "2024"
+license = "MIT or Apache-2.0"
+readme = "README.md"
+repository = "https://gitlab.com/shssoichiro/semisafe"
+description = "Semi-safe utilities for performance-critical Rust"
+keywords = ["unsafe", "performance", "low-level", "safety"]
+categories = ["development-tools", "rust-patterns"]
+
+[dependencies]
+
+[lints.clippy]
+cargo = "warn"
