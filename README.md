@@ -1,7 +1,7 @@
 # semisafe
 
-![docs.rs](https://img.shields.io/docsrs/semisafe)
-![Crates.io Version](https://img.shields.io/crates/v/semisafe)
+[![docs.rs](https://img.shields.io/docsrs/semisafe)](https://docs.rs/semisafe/latest/semisafe/)
+[![Crates.io Version](https://img.shields.io/crates/v/semisafe)](https://crates.io/crates/semisafe)
 ![Crates.io License](https://img.shields.io/crates/l/semisafe)
 
 `semisafe` is a crate containing semi-safe utilities for performance-critical Rust code. Every function in this crate is safe in debug mode and unsafe in release mode. This is meant to provide an improved alternative to strictly-unsafe methods like `get_unchecked`.
