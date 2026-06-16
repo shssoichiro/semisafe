@@ -132,3 +132,31 @@ pub const fn split_at_mut<T>(arr: &mut [T], index: usize) -> (&mut [T], &mut [T]
         unsafe { arr.split_at_mut_unchecked(index) }
     }
 }
+
+/// Copies all elements from `src` into `dest`, using a memcpy.
+///
+/// The length of `src` must be the same as `dest`.
+///
+/// # Panics
+///
+/// This function will panic in debug builds if the two slices have different lengths.
+///
+/// # Examples
+///
+/// ```
+/// let src = [1, 2, 3, 4];
+/// let mut dest = [0, 0, 0, 0];
+/// semisafe::slice::copy(&src, &mut dest);
+/// assert_eq!(src, dest);
+/// ```
+pub const fn copy<T: Copy>(src: &[T], dest: &mut [T]) {
+    #[cfg(debug_assertions)]
+    {
+        dest.copy_from_slice(src);
+    }
+
+    #[cfg(not(debug_assertions))]
+    {
+        unsafe { core::ptr::copy_nonoverlapping(src.as_ptr(), dest.as_mut_ptr(), src.len()) }
+    }
+}
