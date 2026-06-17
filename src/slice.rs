@@ -1,3 +1,5 @@
+//! Provides semi-safe helpers for the `slice` type.
+
 use std::slice::SliceIndex;
 
 /// Returns element or subslice at `index` without bounds checks in release

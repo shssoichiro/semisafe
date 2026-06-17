@@ -1,3 +1,5 @@
+//! Provides semi-safe helpers for the `Result` type.
+
 /// Returns success value inside `res` without `Err` checks in release builds.
 ///
 /// Use this only when surrounding code guarantees that `res` is `Ok(_)`.

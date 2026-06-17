@@ -1,3 +1,5 @@
+//! Provides semi-safe helpers for the `Option` type.
+
 /// Returns value inside `opt` without `None` checks in release builds.
 ///
 /// Use this only when surrounding code guarantees that `opt` is `Some(_)`.
