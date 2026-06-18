@@ -14,6 +14,7 @@
 //! This crate is intended for low-level, performance-critical code.
 //! You do not need it for everyday applications.
 
+pub mod cmp;
 pub mod nonzero;
 pub mod option;
 pub mod result;
