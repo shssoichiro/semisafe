@@ -1,5 +1,9 @@
 # Changelog
 
+## Version 1.2.0
+
+- feat: add `clamp` helper
+
 ## Version 1.1.0
 
 - feat: add `NonZero::new` helpers
