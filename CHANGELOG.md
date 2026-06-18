@@ -1,6 +1,10 @@
 # Changelog
 
-## Version 1.0.0
+## Version 1.1.0
+
+- feat: add `NonZero::new` helpers
+
+## Version 1.0.1
 
 - doc: add crate and mod level documentation
 
