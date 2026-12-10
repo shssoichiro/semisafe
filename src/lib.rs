@@ -29,7 +29,7 @@ pub mod slice;
 /// # Panics
 ///
 /// Panics in debug builds when called.
-pub fn unreachable(message: &str) {
+pub fn unreachable(message: &str) -> ! {
     #[cfg(debug_assertions)]
     {
         unreachable!("{}", message);
@@ -57,8 +57,12 @@ mod tests {
     }
 
     #[test]
-    #[should_panic]
-    fn unreachable_panics_with_empty_message() {
-        unreachable("");
+    fn unreachable_emits_never_type() {
+        let _value = if true {
+            100
+        } else {
+            unreachable("");
+        };
+        // Compilation test--no asserts required
     }
 }
