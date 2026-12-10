@@ -1,5 +1,9 @@
 # Changelog
 
+## Version 1.3.0
+
+- feat: add `unreachable` helper
+
 ## Version 1.2.0
 
 - feat: add `clamp` helper

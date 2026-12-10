@@ -19,3 +19,46 @@ pub mod nonzero;
 pub mod option;
 pub mod result;
 pub mod slice;
+
+/// Indicates code that should never be reached.
+///
+/// Panics with a message if reached in debug mode,
+/// causes undefined behavior via `unreachable_unchecked`
+/// in release mode.
+///
+/// # Panics
+///
+/// Panics in debug builds when called.
+pub fn unreachable(message: &str) {
+    #[cfg(debug_assertions)]
+    {
+        unreachable!("{}", message);
+    }
+
+    #[cfg(not(debug_assertions))]
+    {
+        let _ = message;
+        unsafe {
+            use std::hint::unreachable_unchecked;
+            unreachable_unchecked()
+        }
+    }
+}
+
+// Calling `unreachable` without debug assertions is undefined behavior.
+#[cfg(all(test, debug_assertions))]
+mod tests {
+    use super::unreachable;
+
+    #[test]
+    #[should_panic(expected = "unexpected state")]
+    fn unreachable_panics_with_supplied_message() {
+        unreachable("unexpected state");
+    }
+
+    #[test]
+    #[should_panic]
+    fn unreachable_panics_with_empty_message() {
+        unreachable("");
+    }
+}
